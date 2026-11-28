@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anish Prakash — Low-latency systems · Quant dev · Applied AI</title>
+  <meta name="description" content="Anish Prakash — B.Tech CSE (AI & ML), VIT Chennai, CGPA 9.20/10. Low-latency systems, quantitative development and applied AI: a C++20 matching engine, a sandboxed judge in Go, a vector database in Rust." />
+  <meta name="author" content="Anish Prakash" />
+  <meta name="theme-color" content="#f3ead9" />
+  <link rel="canonical" href="https://anishprakash.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anish Prakash — Systems where latency is measured" />
+  <meta property="og:description" content="Low-latency systems · Quantitative development · Applied AI. VIT Chennai, CGPA 9.20/10." />
+  <meta property="og:url" content="https://anishprakash.github.io/" />
+  <meta property="og:image" content="https://anishprakash.github.io/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preload" href="assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/name.webp" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="paper" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">Scroll</span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ═════════════════════ NAV ═════════════════════ -->
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="Anish Prakash, back to top">
+      <span class="nav__seal" aria-hidden="true"><b>AP</b></span>
+      <span class="nav__name">Anish&nbsp;Prakash</span>
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Chapters">
+      <a href="#about"><i>I</i>About</a>
+      <a href="#work"><i>II</i>Work</a>
+      <a href="#patent"><i>III</i>Patent</a>
+      <a href="#research"><i>IV</i>Research</a>
+      <a href="#stack"><i>V</i>Stack</a>
+      <a href="#archive"><i>VI</i>Docs</a>
+    </nav>
+    <a class="nav__contact" href="#letter" data-contact data-cursor="Write">Contact me</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Index</button>
+  </header>
+
+  <main id="main">
+    <!-- ═════════════════════ HERO — the colonnade (scroll-driven) ═════════════════════ -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero__stage">
+        <canvas class="art" data-art="colonnade" aria-hidden="true"></canvas>
+
+        <div class="hero__copy">
+          <p class="kicker">Capitulum I &nbsp;·&nbsp; Origo</p>
+          <h1 class="hero__line"><span class="sr-only">Anish Prakash. </span>Systems where <em>latency</em> is measured, <span class="nowrap">not argued.</span></h1>
+          <p class="hero__roles">Low-latency systems · Quantitative development · Applied AI</p>
+        </div>
+
+        <p class="box hero__box hero__box--l">B.Tech CSE (AI &amp; ML) · VIT Chennai · CGPA 9.20/10</p>
+        <p class="box hero__box hero__box--r">Cloud &amp; DevOps Team · GDG on Campus VIT Chennai (2026–27)</p>
+        <p class="hero__hint" aria-hidden="true"><span>Scroll to walk to the temple</span><i></i></p>
+
+        <!-- The name plaque: drawn in the canvas while you approach, then handed to these two halves, which split apart. -->
+        <div class="hero__split" aria-hidden="true">
+          <span class="hero__half hero__half--l"><img src="assets/name.webp" alt="" /></span>
+          <span class="hero__half hero__half--r"><img src="assets/name.webp" alt="" /></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════ CREATIO — the fresco in 3D · VENI · VIDI · VICI ═════════════════════ -->
+    <section class="creatio" id="creatio" aria-label="Veni, vidi, vici">
+      <div class="creatio__stage">
+        <canvas class="creatio__dust" aria-hidden="true"></canvas>
+        <canvas class="art creatio__col creatio__col--l" data-art="column" aria-hidden="true"></canvas>
+        <canvas class="art creatio__col creatio__col--r" data-art="column" aria-hidden="true"></canvas>
+        <p class="kicker creatio__kicker">Interludium &nbsp;·&nbsp; Creatio</p>
+
+        <div class="creatio__scene" aria-hidden="true">
+          <div class="creatio__hands">
+            <img class="creatio__half creatio__half--l" src="assets/hand-adam.webp" alt="" decoding="async" />
+            <img class="creatio__half creatio__half--r" src="assets/hand-god.webp" alt="" decoding="async" />
+            <span class="creatio__spark"><i></i></span>
+          </div>
+        </div>
+
+        <h2 class="vvv" aria-label="Veni, vidi, vici. I came, I saw, I conquered.">
+          <span class="vvv__w"><b>Veni</b><i>I came</i></span>
+          <span class="vvv__dot" aria-hidden="true">·</span>
+          <span class="vvv__w"><b>Vidi</b><i>I saw</i></span>
+          <span class="vvv__dot" aria-hidden="true">·</span>
+          <span class="vvv__w"><b>Vici</b><i>I conquered</i></span>
+        </h2>
+        <p class="box creatio__credit">Michelangelo · The Creation of Adam (detail) · Sistine Chapel, Rome · c. 1512</p>
+      </div>
+    </section>
+
+    <!-- ═════════════════════ ABOUT (terracotta, the sun you walked into) ═════════════════════ -->
+    <section class="about" id="about">
+      <div class="about__inner">
+        <header class="chapter chapter--light reveal">
+          <span class="chapter__seal" aria-hidden="true"><b>I</b></span>
+          <span class="chapter__latin">Capitulum I · De Auctore</span>
+          <h2 class="chapter__title">Background &amp; <em>philosophy</em></h2>
+        </header>
+
+        <div class="about__grid">
+          <p class="about__lede reveal">
+            Second-year CS (AI &amp; ML) student. S grades in Data Structures &amp; Algorithms and Object-Oriented Programming in C/C++.
+            I work in C, C++, Python and Java, and I'm drawn to problems where correctness and latency can be measured, not argued about.
+          </p>
+          <blockquote class="about__quote reveal">
+            <p>I design the architecture, specs and tests for my projects and build them with AI coding tools.</p>
+            <p class="about__seal">Every number below comes from a benchmark, test suite or log that lives in the repo.</p>
+          </blockquote>
+        </div>
+
+        <ul class="links-row reveal">
+          <li><a href="#letter" data-contact data-cursor="Write">Contact me</a></li>
+          <li><a href="https://github.com/AnishPrakash" target="_blank" rel="noopener" data-cursor="Open">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/anish-prakash-6b3725385/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn</a></li>
+          <li><a href="https://www.skills.google/public_profiles/b1f8fbdb-4aba-4956-8c43-c63b3d20d05c" target="_blank" rel="noopener" data-cursor="Open">Google Cloud Skills</a></li>
+          <li><a href="#archive" data-cursor="Go">Résumé &amp; CV</a></li>
+        </ul>
+      </div>
+      <img class="about__drip" src="assets/drip.svg" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ═════════════════════ WORK ═════════════════════ -->
+    <section class="chapter-wrap" id="work">
+      <header class="chapter reveal">
+        <span class="chapter__seal" aria-hidden="true"><b>II</b></span>
+        <span class="chapter__latin">Capitulum II · Opera</span>
+        <h2 class="chapter__title">Selected <em>works</em></h2>
+        <p class="chapter__sub">Six repositories, drawn as six pages. Every figure moves.</p>
+      </header>
+
+      <!-- OPVS I · lob-engine -->
+      <article class="page" aria-labelledby="p1">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="libra" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus I. The forum's scales: bids in one pan, asks in the other.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus I · <span>C++20</span></p>
+            <h3 class="title" id="p1">lob-engine</h3>
+            <p class="desc">Limit order book and matching engine. Price-time priority, NASDAQ ITCH 5.0 parser, FIX 4.2 execution reports, preallocated order pool with intrusive lists, bitset price-level index, gRPC metrics sidecar.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/lob-engine" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>Google Benchmark suite</li><li>GitHub Actions CI</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big">Price-time <em>priority.</em></p><p class="focus__small">ITCH 5.0 in · FIX 4.2 out</p><span class="sfx">FILL!</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS II · arena -->
+      <article class="page page--flip" aria-labelledby="p2">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="colosseum" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus II. Into the arena: every submission fights in a sealed cell.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus II · <span>Go</span></p>
+            <h3 class="title" id="p2">arena</h3>
+            <p class="desc">Sandboxed remote code-execution judge, built for the GDG Cloud &amp; DevOps selection round. Control and execution planes split over Redis Streams; containers with no network, read-only rootfs, dropped capabilities, cgroups v2 and seccomp.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/arena" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>9.03% CPU-time CV on pinned cores</li><li>18-program golden verdict suite</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big"><em>27.4 ms</em> p95</p><p class="focus__small">submission latency under a 7,371-job backlog · zero 5xx</p><span class="sfx">JUDGED.</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS III · vecdb -->
+      <article class="page" aria-labelledby="p3">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="aqueduct" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus III. An aqueduct of layers: the query drops tier by tier to its nearest neighbours.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus III · <span>Rust</span></p>
+            <h3 class="title" id="p3">vecdb</h3>
+            <p class="desc">Vector database. HNSW index, AVX2/FMA distance kernels, SQ8 and product quantization, CRC32 write-ahead log, mmap storage, Axum REST API, Python SDK with a RAG demo.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/vecdb" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>GitHub Actions CI</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big">HNSW, <em>AVX2/FMA.</em></p><p class="focus__small">SQ8 · product quantization · CRC32 WAL · mmap</p><span class="sfx">FOUND.</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS IV · specter -->
+      <article class="page page--flip" aria-labelledby="p4">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="pharos" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus IV. The lighthouse: five beams sweep the supply chain for what's coming in.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus IV · <span>TypeScript</span> <span class="stamp">★ Winner · VibeAthon 6.0</span></p>
+            <h3 class="title" id="p4">specter</h3>
+            <p class="desc">Supply-chain threat intelligence. Five parallel scanners (OSV.dev CVEs, commit secrets, Dockerfiles, API surface, env leaks), 0–100 threat score, LLM remediation briefs, n8n alerts, 3D attack graph.</p>
+            <p class="cta-row">
+              <a class="cta" href="https://github.com/AnishPrakash/specter" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+              <a class="cta" href="https://specter-seven.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a>
+            </p>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>Winner, VibeAthon 6.0</li><li>Live demo</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big"><em>Victor,</em> VibeAthon 6.0</p><p class="focus__small">five scanners · one threat score · LLM remediation</p><span class="sfx">VICTOR!</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS V · stranger -->
+      <article class="page" aria-labelledby="p5">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="porta" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus V. The gatekeeper: every name at the gate is checked for a near-twin.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus V · <span>Rust</span></p>
+            <h3 class="title" id="p5">stranger</h3>
+            <p class="desc">Offline lockfile auditor with zero dependencies (empty Cargo manifest). Its own JSON, Cargo.lock and PEP 508 parsers, npm resolution graph, Damerau-Levenshtein typosquat detection, 9 risk rules.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/stranger" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>Byte-identical reproducible builds on Linux and Windows</li><li>Zero Dependency Hackathon 2026</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big"><em>58</em> tests. Zero deps.</p><p class="focus__small">its own JSON, Cargo.lock and PEP 508 parsers</p><span class="sfx">FALSUS!</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS VI · qoi-rust -->
+      <article class="page page--flip" aria-labelledby="p6">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="mosaic" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus VI. A mosaic, laid one tessera at a time: RUN, INDEX, DIFF, LUMA or RGB.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus VI · <span>Rust</span></p>
+            <h3 class="title" id="p6">qoi-rust</h3>
+            <p class="desc">Port of the QOI image codec with zero <code>unsafe</code>.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/qoi-rust" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>Byte-for-byte identical to the C reference</li><li>22 tests</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big"><em>~28M</em> fuzz runs.</p><p class="focus__small">differential-fuzz iterations · zero panics</p><span class="sfx">0 PANICS</span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ═════════════════════ PATENT ═════════════════════ -->
+    <section class="chapter-wrap" id="patent">
+      <header class="chapter reveal">
+        <span class="chapter__seal" aria-hidden="true"><b>III</b></span>
+        <span class="chapter__latin">Capitulum III · Inventio</span>
+        <h2 class="chapter__title">Adaptive <em>Smart Cane</em></h2>
+        <p class="chapter__sub">An edge-AI navigation aid for visually impaired users.</p>
+      </header>
+
+      <div class="page page--patent">
+        <figure class="pn pn--wide reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="cane" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Ambulatio. The cane sees what's ahead, follows what moves, buzzes before contact and reroutes around stress.</figcaption>
+        </figure>
+        <div class="pn pn--third reveal"><div class="pn__in pn__text beat">
+          <p class="box box--inline">I. It sees.</p>
+          <p class="beat__big">YOLOv8n &amp; EfficientNet-Lite1, <em>on the device.</em></p>
+        </div></div>
+        <div class="pn pn--third reveal"><div class="pn__in pn__text beat beat--fresco">
+          <p class="box box--inline">II. It follows.</p>
+          <p class="beat__big">Tracks with <em>ByteTrack.</em></p>
+        </div></div>
+        <div class="pn pn--third reveal"><div class="pn__in pn__text beat">
+          <p class="box box--inline">III. It routes.</p>
+          <p class="beat__big">Over a <em>GPS stress map.</em></p>
+        </div></div>
+      </div>
+
+      <div class="inscription reveal">
+        <p>I'm a co-inventor, with the patent filing in progress through VIT IP &amp; Sponsored Research.</p>
+        <p class="inscription__id">Yukti ID · IR2026-1025003</p>
+      </div>
+    </section>
+
+    <!-- ═════════════════════ RESEARCH ═════════════════════ -->
+    <section class="chapter-wrap" id="research">
+      <header class="chapter reveal">
+        <span class="chapter__seal" aria-hidden="true"><b>IV</b></span>
+        <span class="chapter__latin">Capitulum IV · Studia</span>
+        <h2 class="chapter__title"><em>Research</em></h2>
+      </header>
+
+      <ol class="scrolls">
+        <li class="scroll reveal">
+          <span class="scroll__n">I</span>
+          <h3>MoViT: Optimizing Brain MRI Classification of Brain Tumours</h3>
+          <p>With Prof. Rajesh R. I reimplemented the MobileNetV3 + ViT model in PyTorch and ran ablations, Grad-CAM, t-SNE and Monte Carlo dropout uncertainty.</p>
+          <span class="seal-tag seal-tag--live">In submission · Springer Nature</span>
+        </li>
+        <li class="scroll reveal">
+          <span class="scroll__n">II</span>
+          <h3>Multi-agent small language models for code generation</h3>
+          <p>I'm writing the methodology: architect, implementer, debugger and breaker agents on Qwen2.5-Coder 3B, built with LangGraph.</p>
+          <span class="seal-tag">In development</span>
+        </li>
+        <li class="scroll reveal">
+          <span class="scroll__n">III</span>
+          <h3>Speech LLM</h3>
+          <p>With Dr. Brindha S's research team.</p>
+          <span class="seal-tag seal-tag--dim">In ideation</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ═════════════════════ STACK — the temple ═════════════════════ -->
+    <section class="chapter-wrap" id="stack">
+      <header class="chapter reveal">
+        <span class="chapter__seal" aria-hidden="true"><b>V</b></span>
+        <span class="chapter__latin">Capitulum V · Instrumenta</span>
+        <h2 class="chapter__title">The <em>stack</em></h2>
+      </header>
+
+      <div class="temple reveal">
+        <div class="temple__pediment"><span>Instrumenta · Fabri</span></div>
+        <div class="temple__frieze" aria-hidden="true"></div>
+        <div class="temple__cols">
+          <div class="col">
+            <canvas class="art col__art" data-art="column" aria-hidden="true"></canvas>
+            <div class="col__plinth">
+              <h3>Languages</h3>
+              <ul><li>C</li><li>C++20</li><li>Python</li><li>Java</li><li>SQL</li></ul>
+              <p class="col__note">Projects in Rust, Go, TypeScript</p>
+            </div>
+          </div>
+          <div class="col">
+            <canvas class="art col__art" data-art="column" aria-hidden="true"></canvas>
+            <div class="col__plinth">
+              <h3>Systems</h3>
+              <ul><li>Order books</li><li>ITCH/FIX</li><li>SIMD</li><li>Multithreading</li><li>Linux</li><li>gRPC</li><li>CMake</li></ul>
+            </div>
+          </div>
+          <div class="col">
+            <canvas class="art col__art" data-art="column" aria-hidden="true"></canvas>
+            <div class="col__plinth">
+              <h3>AI / ML</h3>
+              <ul><li>Computer vision</li><li>Edge AI</li><li>Vector search (HNSW)</li><li>RAG</li><li>LLMs</li><li>Prompt engineering</li></ul>
+            </div>
+          </div>
+          <div class="col">
+            <canvas class="art col__art" data-art="column" aria-hidden="true"></canvas>
+            <div class="col__plinth">
+              <h3>Infra</h3>
+              <ul><li>Docker</li><li>Kubernetes</li><li>Redis Streams</li><li>PostgreSQL</li><li>Prometheus</li><li>Grafana</li><li>GCP</li><li>CI/CD</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="temple__steps" aria-hidden="true"></div>
+      </div>
+
+      <p class="dsa reveal">DSA practice syncs to
+        <a href="https://github.com/AnishPrakash/LeetCode" target="_blank" rel="noopener" data-cursor="Open">LeetCode</a> and
+        <a href="https://github.com/AnishPrakash/Codeforces" target="_blank" rel="noopener" data-cursor="Open">Codeforces</a>.
+      </p>
+    </section>
+
+    <!-- ═════════════════════ ARCHIVE — documents & profiles ═════════════════════ -->
+    <section class="chapter-wrap" id="archive">
+      <header class="chapter reveal">
+        <span class="chapter__seal" aria-hidden="true"><b>VI</b></span>
+        <span class="chapter__latin">Capitulum VI · Archivum</span>
+        <h2 class="chapter__title">Documents &amp; <em>profiles</em></h2>
+      </header>
+
+      <ul class="tablets">
+        <li class="reveal"><a href="assets/docs/Anish_Prakash_Resume.pdf" target="_blank" rel="noopener" data-cursor="Read"><span class="tablets__n">I</span><span class="tablets__k">Résumé</span><span class="tablets__v">PDF</span></a></li>
+        <li class="reveal"><a href="assets/docs/Anish_Prakash_CV.pdf" target="_blank" rel="noopener" data-cursor="Read"><span class="tablets__n">II</span><span class="tablets__k">Curriculum Vitae</span><span class="tablets__v">PDF</span></a></li>
+        <li class="reveal"><a href="assets/docs/Anish_Prakash_Cover_Letter.pdf" target="_blank" rel="noopener" data-cursor="Read"><span class="tablets__n">III</span><span class="tablets__k">Cover Letter</span><span class="tablets__v">PDF</span></a></li>
+        <li class="reveal"><a href="https://drive.google.com/drive/folders/13XjBYf-_9nAo_K3IAtbnNzpW9NB5xFTi" target="_blank" rel="noopener" data-cursor="Open"><span class="tablets__n">IV</span><span class="tablets__k">Certificates</span><span class="tablets__v">Google Drive</span></a></li>
+        <li class="reveal"><a href="https://www.credly.com/users/anish-prakash.c462eb0a" target="_blank" rel="noopener" data-cursor="Open"><span class="tablets__n">V</span><span class="tablets__k">Credly</span><span class="tablets__v">Verified badges</span></a></li>
+        <li class="reveal"><a href="https://www.skills.google/public_profiles/b1f8fbdb-4aba-4956-8c43-c63b3d20d05c" target="_blank" rel="noopener" data-cursor="Open"><span class="tablets__n">VI</span><span class="tablets__k">Google Cloud Skills</span><span class="tablets__v">Public profile</span></a></li>
+        <li class="reveal"><a href="https://github.com/AnishPrakash" target="_blank" rel="noopener" data-cursor="Open"><span class="tablets__n">VII</span><span class="tablets__k">GitHub</span><span class="tablets__v">@AnishPrakash</span></a></li>
+        <li class="reveal"><a href="https://www.linkedin.com/in/anish-prakash-6b3725385/" target="_blank" rel="noopener" data-cursor="Open"><span class="tablets__n">VIII</span><span class="tablets__k">LinkedIn</span><span class="tablets__v">anish-prakash</span></a></li>
+        <li class="reveal"><a href="#letter" data-contact data-cursor="Write"><span class="tablets__n">IX</span><span class="tablets__k">Contact me</span><span class="tablets__v">anish1.prakash@gmail.com</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ═════════════════════ FOOTER — the arch ═════════════════════ -->
+  <footer class="footer">
+    <canvas class="art" data-art="arch" aria-hidden="true"></canvas>
+    <div class="footer__inner">
+      <p class="kicker">Finis</p>
+      <a class="footer__cta" href="#letter" data-contact data-cursor="Write">Let's <em>talk.</em></a>
+      <p class="footer__mail">anish1.prakash@gmail.com</p>
+    </div>
+    <div class="footer__row">
+      <span>© <span data-year>2026</span> Anish Prakash</span>
+      <span>
+        <a href="https://github.com/AnishPrakash" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/anish-prakash-6b3725385/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="#top">Back to top ↑</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ═════════════════════ CONTACT — a pre-written letter (links are built in main.js) ═════════════════════ -->
+  <dialog class="letter" id="letter" aria-labelledby="letter-title">
+    <form method="dialog" class="letter__inner">
+      <button class="letter__close" value="close" aria-label="Close">×</button>
+      <p class="kicker">Epistula</p>
+      <h2 class="letter__title" id="letter-title">Write to <em>Anish</em></h2>
+      <p class="letter__lede">A draft is ready with my address and a short note. Choose where to send it from, then fill in the brackets.</p>
+      <div class="letter__sheet">
+        <p><b>To</b><span data-letter-to></span></p>
+        <p><b>Subject</b><span data-letter-subject></span></p>
+        <pre data-letter-body></pre>
+      </div>
+      <div class="letter__actions">
+        <a class="letter__btn letter__btn--main" data-mail="gmail" target="_blank" rel="noopener">Open in Gmail</a>
+        <a class="letter__btn" data-mail="outlook" target="_blank" rel="noopener">Outlook</a>
+        <a class="letter__btn" data-mail="default">Mail app</a>
+        <button class="letter__btn" type="button" data-copy>Copy address</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
