@@ -155,7 +155,13 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 .hero__line { font: italic 500 clamp(2rem, 4.6vw, 4.4rem)/1.04 var(--serif); max-width: 16ch; }
 .hero__line em { color: var(--terra); }
-.hero__roles { font: 500 11.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.hero__roles {
+  /* kept narrow enough to sit between the inner pillars, on its own parchment tab */
+  max-width: min(88vw, 440px); padding: 6px 14px; text-wrap: balance; line-height: 1.7;
+  font: 500 10px/1.7 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2);
+  background: var(--vellum); border: 1px solid rgba(36, 27, 22, 0.35); box-shadow: 2px 2px 0 rgba(36, 27, 22, 0.25);
+}
+.hero__roles span { white-space: nowrap; }
 
 .hero__box { position: absolute; z-index: 3; bottom: 26px; opacity: calc(1 - var(--p, 0) * 3); }
 .hero__box--l { left: var(--pad); transform: rotate(-1deg); }

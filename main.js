@@ -399,9 +399,30 @@
     const baseH = H * 0.07, capH = Math.min(H * 0.1, W * 1.1), shaftH = H - baseH - capH;
     const y0 = by - baseH, y1 = y0 - shaftH, wb = W, wt = W * 0.86;
     ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.fillStyle = C.bg;
-    // base
-    ctx.fillRect(cx - W * 0.68, by - baseH * 0.42, W * 1.36, baseH * 0.42); ctx.strokeRect(cx - W * 0.68, by - baseH * 0.42, W * 1.36, baseH * 0.42);
-    ctx.beginPath(); ctx.ellipse(cx, by - baseH * 0.68, W * 0.62, baseH * 0.28, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    // Attic base, seen from the front: square plinth → lower torus → scotia (the hollow) → upper torus
+    {
+      const shadeR = (x, y, w, h, path) => {
+        if (W < 8 || h < 3) return;
+        inPath(ctx, path, () => { ctx.lineWidth = Math.max(0.45, lw * 0.5); lines(ctx, x + w * 0.62, y, w * 0.38, h, Math.max(2.2, W / 16), 1.2); });
+      };
+      const pill = (x, y, w, h) => () => { if (ctx.roundRect) ctx.roundRect(x, y, w, h, h / 2); else ctx.rect(x, y, w, h); };
+      const part = (x, y, w, h, round) => {
+        const path = round ? pill(x, y, w, h) : () => ctx.rect(x, y, w, h);
+        ctx.fillStyle = C.bg; ctx.beginPath(); path(); ctx.fill();
+        shadeR(x, y, w, h, path);
+        ctx.strokeStyle = C.ink; ctx.lineWidth = lw; ctx.beginPath(); path(); ctx.stroke();
+      };
+      const pH = baseH * 0.34, t1 = baseH * 0.27, sc = baseH * 0.15, t2 = baseH * 0.24;
+      let yy = by - pH;
+      part(cx - W * 0.74, yy, W * 1.48, pH, false);           // plinth
+      yy -= t1; part(cx - W * 0.66, yy, W * 1.32, t1, true);   // lower torus
+      yy -= sc;                                                // scotia: a dark recessed groove
+      ctx.fillStyle = C.bg; ctx.fillRect(cx - W * 0.55, yy, W * 1.1, sc);
+      if (W > 6 && sc > 1.5) hatch(ctx, cx - W * 0.55, yy, W * 1.1, sc, Math.max(1.8, W / 22), 0, Math.max(0.5, lw * 0.6));
+      ctx.strokeStyle = C.ink; ctx.lineWidth = lw; ctx.strokeRect(cx - W * 0.55, yy, W * 1.1, sc);
+      yy -= t2; part(cx - W * 0.6, yy, W * 1.2, t2, true);     // upper torus
+      ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.fillStyle = C.bg;
+    }
     // shaft
     const shaft = () => { ctx.moveTo(cx - wb / 2, y0); ctx.lineTo(cx - wt / 2, y1); ctx.lineTo(cx + wt / 2, y1); ctx.lineTo(cx + wb / 2, y0); ctx.closePath(); };
     ctx.beginPath(); shaft(); ctx.fill();
@@ -908,7 +929,7 @@
     },
   };
 
-  /* Opus V — the city gate: near-twins are stopped and stamped FALSUS. */
+  /* Opus V — the city gate: near-twins are stopped and stamped CAUGHT. */
   const porta = {
     init(a) {
       a.s.names = [["serde"], ["tokio"], ["express"], ["crossenv", "cross-env"], ["lodash"], ["numpy"], ["requests"], ["reqeusts", "requests"], ["chalk"], ["colourama", "colorama"], ["anyhow"], ["react"], ["lodahs", "lodash"], ["clap"], ["expres", "express"], ["zod"]];
@@ -959,7 +980,7 @@
           ctx.strokeStyle = C.bg; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(wk.x + 4, y + fs * 0.85); ctx.lineTo(wk.x + tw2 - 4, y + fs * 0.85); ctx.stroke();
           if (wk.st === 1) {
             ctx.save(); ctx.translate(gateX, gTop - 18); ctx.rotate(-0.08);
-            box(ctx, `FALSUS · d=1 → ${wk.real}`, 0, -fs, { fs, bg: C.bg, fg: C.terra, border: C.terra, align: "center" });
+            box(ctx, `CAUGHT · d=1 → ${wk.real}`, 0, -fs, { fs, bg: C.bg, fg: C.terra, border: C.terra, align: "center" });
             ctx.restore();
           }
         }
