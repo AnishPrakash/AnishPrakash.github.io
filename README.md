@@ -9,7 +9,7 @@ Designed as a Roman engraving told in manhwa panels, with every illustration dra
 
 - **Scroll-driven intro:** walk down a colonnade toward a temple, zoom into my name, and watch it split open.
 - **Creatio:** the hands from Michelangelo's *Creation of Adam* meet in 3D. *Veni · Vidi · Vici.*
-- **Animated project figures:** a balance scale for the order book, the Colosseum for the code judge, an aqueduct for HNSW search, a lighthouse for threat scanning, a city gate for typosquat detection, and a mosaic for the QOI codec.
+- **Nine animated project figures:** a balance scale for the order book, the Colosseum for the code judge, an aqueduct for HNSW search, a lighthouse for threat scanning, a city gate for typosquat detection, a mosaic for the QOI codec, a loom for Pāṇini's grammar graph, a treasury gate for on-device PII scrubbing, and the rostra for the AMA copilot.
 - **Smart Cane scene:** a walker whose cane sees, tracks, buzzes and reroutes.
 - **Contact:** a pre-written email that opens in Gmail, Outlook or your own mail app.
 

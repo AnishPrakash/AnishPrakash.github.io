@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Anish Prakash — Low-latency systems · Quant dev · Applied AI</title>
-  <meta name="description" content="Anish Prakash — B.Tech CSE (AI & ML), VIT Chennai, CGPA 9.20/10. Low-latency systems, quantitative development and applied AI: a C++20 matching engine, a sandboxed judge in Go, a vector database in Rust." />
+  <meta name="description" content="Anish Prakash — B.Tech CSE (AI & ML), VIT Chennai, CGPA 9.20/10. Low-latency systems, quantitative development and applied AI: a C++20 matching engine, a sandboxed judge in Go, a vector database in Rust, a graph of Pāṇini’s grammar and an on-device privacy firewall for cloud AI." />
   <meta name="author" content="Anish Prakash" />
   <meta name="theme-color" content="#f3ead9" />
   <link rel="canonical" href="https://anishprakash.dev/" />
@@ -134,7 +134,7 @@
         <span class="chapter__seal" aria-hidden="true"><b>II</b></span>
         <span class="chapter__latin">Capitulum II · Opera</span>
         <h2 class="chapter__title">Selected <em>works</em></h2>
-        <p class="chapter__sub">Six repositories, drawn as six pages. Every figure moves.</p>
+        <p class="chapter__sub">Nine repositories, drawn as nine pages. Every figure moves.</p>
       </header>
 
       <!-- OPVS I · lob-engine -->
@@ -289,6 +289,81 @@
           <div class="pn__in focus"><p class="focus__big"><em>~28M</em> fuzz runs.</p><p class="focus__small">differential-fuzz iterations · zero panics</p><span class="sfx">0 PANICS</span></div>
         </div>
       </article>
+
+      <!-- OPVS VII · sutradhara -->
+      <article class="page" aria-labelledby="p7">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="loom" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus VII. The loom: 3,983 sūtras on a ring, and every word a thread drawn through the rules that built it.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus VII · <span>Python · Neo4j Relate</span></p>
+            <h3 class="title title--long" id="p7">sutradhara</h3>
+            <p class="desc">Static analysis of the world’s oldest program. Pāṇini’s 2,500-year-old Sanskrit grammar, run 1.37M times and loaded into a graph: rule hotspots, dead code, blast radius, the tripādī test, and grammatical twins by vector search. Relate WASM runs the graph in the browser, and an MCP server lets agents cite real derivations.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/sutradhara" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>101K words · 1.66M edges</li><li>8 store invariants under pytest</li><li>Relate by Neo4j Hackathon</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big"><em>1.37M</em> derivations.</p><p class="focus__small">Cypher · int8 vector index · Relate WASM · MCP</p><span class="sfx">TRACED.</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS VIII · airlock -->
+      <article class="page page--flip" aria-labelledby="p8">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="vault" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus VIII. The treasury gate: names stay in the vault, only sealed tokens cross to the clouds.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus VIII · <span>TypeScript</span></p>
+            <h3 class="title" id="p8">airlock</h3>
+            <p class="desc">Privacy firewall between your data and cloud AI. Gemini Nano scrubs identifiers on-device, checksum detectors catch Aadhaar, PAN and card numbers, the cloud model only sees placeholders like <code>[PERSON_1]</code>, and real values are restored locally. Firebase AI Logic hybrid inference, as a Chrome side panel and a web app.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/airlock" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>51 tests</li><li>Leak check on every outgoing payload</li><li>#BuildHybridAI 2026</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big">Names stay <em>home.</em></p><p class="focus__small">on-device Gemini Nano · cloud sees placeholders</p><span class="sfx">SEALED.</span></div>
+        </div>
+      </article>
+
+      <!-- OPVS IX · podium -->
+      <article class="page" aria-labelledby="p9">
+        <figure class="pn pn--a reveal" data-cursor="Watch">
+          <div class="pn__in"><canvas class="art" data-art="rostra" aria-hidden="true"></canvas></div>
+          <figcaption class="box box--tl">Opus IX. The rostra: the crowd asks, the most-asked question rises, and the orator answers everyone at once.</figcaption>
+        </figure>
+        <div class="pn pn--b reveal">
+          <div class="pn__in pn__text">
+            <p class="opus">Opus IX · <span>TypeScript · Node</span></p>
+            <h3 class="title" id="p9">podium</h3>
+            <p class="desc">AMA host copilot for Even Realities G2 smart glasses. Telegram questions are merged and ranked on your lens; tap, answer out loud, and Whisper plus an LLM turn it into a reply that mentions everyone who asked.</p>
+            <a class="cta" href="https://github.com/AnishPrakash/podium" target="_blank" rel="noopener" data-cursor="Open">Repository ↗</a>
+          </div>
+        </div>
+        <div class="pn pn--c reveal">
+          <div class="pn__in tablet">
+            <p class="tablet__h">Probatio</p>
+            <ul><li>Unit-tested clustering, ranking and layout</li><li>Heads Up: Even Realities Hackathon</li></ul>
+          </div>
+        </div>
+        <div class="pn pn--d reveal">
+          <div class="pn__in focus"><p class="focus__big"><em>3 asked.</em> 1 answer.</p><p class="focus__small">Telegram in · lens in the middle · replies to all</p><span class="sfx">AVE!</span></div>
+        </div>
+      </article>
     </section>
 
     <!-- ═════════════════════ PATENT ═════════════════════ -->
@@ -342,15 +417,15 @@
         </li>
         <li class="scroll reveal">
           <span class="scroll__n">II</span>
-          <h3>Multi-agent small language models for code generation</h3>
-          <p>I'm writing the methodology: architect, implementer, debugger and breaker agents on Qwen2.5-Coder 3B, built with LangGraph.</p>
+          <h3>Calibrated selective code generation for small language models</h3>
+          <p>A methods paper with Dr. Brindha S on making small code models know when to answer. Training and ablations on Kaggle GPUs.</p>
           <span class="seal-tag">In development</span>
         </li>
         <li class="scroll reveal">
           <span class="scroll__n">III</span>
           <h3>Speech LLM</h3>
           <p>With Dr. Brindha S's research team.</p>
-          <span class="seal-tag seal-tag--dim">In ideation</span>
+          <span class="seal-tag seal-tag--dim">Starts Jan 2027</span>
         </li>
       </ol>
     </section>
@@ -386,24 +461,20 @@
             <canvas class="art col__art" data-art="column" aria-hidden="true"></canvas>
             <div class="col__plinth">
               <h3>AI / ML</h3>
-              <ul><li>Computer vision</li><li>Edge AI</li><li>Vector search (HNSW)</li><li>RAG</li><li>LLMs</li><li>Prompt engineering</li></ul>
+              <ul><li>Computer vision</li><li>Edge AI</li><li>On-device LLMs</li><li>Vector search (HNSW)</li><li>RAG</li><li>MCP &amp; agents</li></ul>
             </div>
           </div>
           <div class="col">
             <canvas class="art col__art" data-art="column" aria-hidden="true"></canvas>
             <div class="col__plinth">
               <h3>Infra</h3>
-              <ul><li>Docker</li><li>Kubernetes</li><li>Redis Streams</li><li>PostgreSQL</li><li>Prometheus</li><li>Grafana</li><li>GCP</li><li>CI/CD</li></ul>
+              <ul><li>Docker</li><li>Kubernetes</li><li>Redis Streams</li><li>PostgreSQL</li><li>Neo4j / Cypher</li><li>Firebase</li><li>GCP</li><li>CI/CD</li></ul>
             </div>
           </div>
         </div>
         <div class="temple__steps" aria-hidden="true"></div>
       </div>
 
-      <p class="dsa reveal">DSA practice syncs to
-        <a href="https://github.com/AnishPrakash/LeetCode" target="_blank" rel="noopener" data-cursor="Open">LeetCode</a> and
-        <a href="https://github.com/AnishPrakash/Codeforces" target="_blank" rel="noopener" data-cursor="Open">Codeforces</a>.
-      </p>
     </section>
 
     <!-- ═════════════════════ ARCHIVE — documents & profiles ═════════════════════ -->

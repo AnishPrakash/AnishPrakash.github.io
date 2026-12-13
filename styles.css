@@ -236,6 +236,7 @@ html.js .pn:not(.in) .box { opacity: 0; transform: translate(-8px, -8px) rotate(
 .opus { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 11.5px var(--display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--terra); }
 .opus span:not(.stamp) { font: 500 11px var(--mono); letter-spacing: 0.04em; text-transform: none; color: var(--ink); border: 1px solid var(--ink); padding: 2px 8px; border-radius: 999px; }
 .title { font: 600 clamp(2rem, 3.3vw, 3.2rem)/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; overflow-wrap: anywhere; }
+.title--long { font-size: clamp(1.6rem, 2.5vw, 2.5rem); letter-spacing: 0.01em; }
 .desc { font-size: 1.12rem; line-height: 1.5; color: var(--ink-2); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 20px; }
 .cta { align-self: flex-start; font: 600 11.5px var(--display); letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 3px; border-bottom: 1.5px solid currentColor; transition: color 0.2s, letter-spacing 0.4s var(--ease); }

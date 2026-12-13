@@ -1412,7 +1412,314 @@
     },
   };
 
-  const FIGS = { colonnade, libra, colosseum, aqueduct, pharos, porta, mosaic, cane, column: columnFig, arch: archFig };
+  /* Opus VII — the loom: sutras on a ring, each word a thread through the rules that built it. */
+  const loom = {
+    init(a) {
+      const N = 96;
+      const WORDS = [["gacchati", 31], ["rājā", 24], ["adevīt", 28], ["yacchat", 30], ["jagāma", 34], ["āsiṣādayiṣate", 77]];
+      Object.assign(a.s, { N, hub: 14, trip: Math.round(N * 0.9), WORDS, k: 0, threads: [], cur: null });
+    },
+    thread(s) {
+      const [name, steps] = s.WORDS[s.k++ % s.WORDS.length];
+      // a derivation: through the aṅga definition (hub), a run of operational rules, into the tripādī, ending on the last sūtra
+      const pts = [(Math.random() * 10) | 0, s.hub];
+      const mid = 3 + ((Math.random() * 4) | 0);
+      for (let i = 0; i < mid; i++) pts.push(18 + ((Math.random() * (s.trip - 20)) | 0));
+      pts.push(s.trip + 1 + ((Math.random() * (s.N - s.trip - 3)) | 0), s.N - 1);
+      return { name, steps, pts, t0: 0 };
+    },
+    draw(a, t) {
+      const { ctx, w, h, s } = a;
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      skyLines(ctx, w, 0, h, t, 9);
+      const cx = w * 0.5, cy = h * 0.53, R = Math.min(w * 0.36, h * 0.38);
+      const ang = (i) => -Math.PI / 2 + (i / s.N) * TAU;
+      const P = (i, r = R) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
+
+      // frame of the loom: a stone ring with the tripādī band hatched in terracotta
+      ctx.fillStyle = C.stone; ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, TAU); ctx.arc(cx, cy, R + 4, 0, TAU, true); ctx.fill();
+      inPath(ctx, () => { ctx.arc(cx, cy, R + 16, ang(s.trip), ang(s.N)); ctx.arc(cx, cy, R + 4, ang(s.N), ang(s.trip), true); ctx.closePath(); },
+        () => { ctx.strokeStyle = C.terra; ctx.lineWidth = 1; lines(ctx, cx - R - 20, cy - R - 20, (R + 20) * 2, (R + 20) * 2, 3.5, 0.9); });
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, TAU); ctx.stroke();
+      // book divisions I–VIII
+      const fs = clamp(w / 70, 8, 11);
+      ctx.font = `600 ${fs}px ${DISPLAY}`; ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (let b = 0; b < 8; b++) {
+        const i0 = (b / 8) * s.N;
+        const [x0, y0] = P(i0, R + 4), [x1, y1] = P(i0, R + 16);
+        ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        const [lx, ly] = P(i0 + s.N / 16, R + 30);
+        ctx.fillText(["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][b], lx, ly);
+      }
+      // the 96 warp pins
+      for (let i = 0; i < s.N; i++) {
+        const [x, y] = P(i);
+        ctx.fillStyle = i === s.hub || i === s.N - 1 ? C.terra : i >= s.trip ? C.ochre : C.bg;
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.arc(x, y, i === s.hub || i === s.N - 1 ? 4 : 2.3, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+
+      // threads
+      const DUR = 2600, HOLD = 1100;
+      if (!s.cur || t - s.cur.t0 > DUR + HOLD) {
+        if (s.cur) { s.threads.push(s.cur); if (s.threads.length > 7) s.threads.shift(); }
+        s.cur = this.thread(s); s.cur.t0 = t;
+      }
+      const curve = (th, upto) => {
+        const segs = th.pts.length - 1, end = upto * segs;
+        ctx.beginPath();
+        const [sx, sy] = P(th.pts[0]); ctx.moveTo(sx, sy);
+        for (let k = 0; k < segs && k < end; k++) {
+          const [x0, y0] = P(th.pts[k]), [x1, y1] = P(th.pts[k + 1]);
+          const mx = cx + ((x0 + x1) / 2 - cx) * 0.25, my = cy + ((y0 + y1) / 2 - cy) * 0.25;
+          const f = Math.min(1, end - k);
+          for (let q = 1; q <= 12; q++) {
+            const u = (q / 12) * f;
+            ctx.lineTo((1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * mx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * my + u * u * y1);
+          }
+        }
+        ctx.stroke();
+      };
+      s.threads.forEach((th, i) => { ctx.strokeStyle = C.soft; ctx.globalAlpha = 0.35 + (i / s.threads.length) * 0.4; ctx.lineWidth = 0.9; curve(th, 1); });
+      ctx.globalAlpha = 1;
+      const u = clamp((t - s.cur.t0) / DUR, 0, 1);
+      ctx.strokeStyle = C.terra; ctx.lineWidth = 2; curve(s.cur, u);
+
+      // the shuttle (hub) at the centre
+      ctx.fillStyle = C.bg; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.16, R * 0.07, -0.5, 0, TAU); ctx.fill(); ctx.stroke();
+      inPath(ctx, () => ctx.ellipse(cx, cy, R * 0.16, R * 0.07, -0.5, 0, TAU), () => { ctx.lineWidth = 0.6; lines(ctx, cx - R * 0.2, cy - R * 0.1, R * 0.4, R * 0.2, 3, 1); });
+
+      const bf = clamp(w / 58, 9, 12);
+      box(ctx, `${s.cur.name} · ${s.cur.steps} rules`, w * 0.84, h * 0.88, { fs: bf, align: "center" });
+      if (u >= 1) box(ctx, "8.4.68 · THE LAST SŪTRA", w * 0.17, h * 0.88, { fs: bf, bg: C.terra, fg: C.bg, align: "center" });
+      ctx.font = `italic 500 ${clamp(w / 52, 10, 14)}px ${DISPLAY}`; ctx.fillStyle = C.ink2; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+      ctx.fillText("tripādī", P(s.trip + (s.N - s.trip) / 2, R + 46)[0] + 10, P(s.trip + (s.N - s.trip) / 2, R + 46)[1]);
+    },
+  };
+
+  /* Opus VIII — the treasury gate: identifiers stay in the vault, placeholders cross to the clouds. */
+  const vault = {
+    init(a) {
+      const rows = [];
+      const kinds = ["PERSON", "ID", "PHONE", "ADDRESS"];
+      for (let r = 0; r < 7; r++) {
+        const toks = [];
+        let x = 0;
+        while (x < 0.92) {
+          const wdt = rand(0.08, 0.2);
+          const pii = Math.random() < 0.18 && toks.filter((k) => k.pii).length < 1;
+          toks.push({ x, w: wdt, pii, kind: kinds[(Math.random() * kinds.length) | 0] });
+          x += wdt + 0.03;
+        }
+        rows.push(toks);
+      }
+      let n = 0;
+      rows.flat().filter((k) => k.pii).forEach((k) => { k.tag = `[${k.kind}_${++n}]`; });
+      Object.assign(a.s, { rows, cyc: 7200 });
+    },
+    draw(a, t) {
+      const { ctx, w, h, s } = a;
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      const ph = t % s.cyc;
+      const fs = clamp(w / 64, 8, 11);
+
+      // clouds, top right: engraved billows
+      const ccx = w * 0.8, ccy = h * 0.24;
+      for (let i = 0; i < 5; i++) {
+        const bx = ccx + (i - 2) * w * 0.045, by = ccy + Math.sin(i * 1.7) * h * 0.02, r = h * (0.07 + (i % 2) * 0.025);
+        ctx.fillStyle = C.bg; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(bx, by, r, Math.PI, 0); ctx.fill(); ctx.stroke();
+        inPath(ctx, () => ctx.arc(bx, by, r, Math.PI, 0), () => { ctx.strokeStyle = C.faint; ctx.lineWidth = 0.7; lines(ctx, bx - r, by - r, r * 2, r, 4, 0.1); });
+      }
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ccx - w * 0.15, ccy); ctx.lineTo(ccx + w * 0.15, ccy); ctx.stroke();
+      ctx.font = `600 ${fs}px ${DISPLAY}`; ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("NUBES · CLOUD MODEL", ccx, ccy + 6);
+
+      // ground
+      const gy = h * 0.86;
+      ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      hatch(ctx, 0, gy, w, h - gy, 6, 0.08, 0.6, C.soft);
+
+      // the gate: an arch between two columns, portcullis drops while the scroll is away
+      const gx = w * 0.5, gw = Math.min(w * 0.16, h * 0.3), gTop = h * 0.4;
+      column(ctx, gx - gw * 0.72, gy, gy - gTop + 10, Math.max(10, gw * 0.16), { lw: 1.1 });
+      column(ctx, gx + gw * 0.72, gy, gy - gTop + 10, Math.max(10, gw * 0.16), { lw: 1.1 });
+      arch(ctx, gx - gw / 2, gTop, gw, gy - gTop, { gap: 3, lw: 1.3 });
+      const away = ph > 2600 && ph < 5000;
+      const drop = away ? clamp((ph - 2900) / 300, 0, 1) * (1 - clamp((ph - 4600) / 300, 0, 1)) : 0;
+      if (drop > 0) {
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
+        const ph2 = (gy - gTop) * drop;
+        for (let x = gx - gw / 2 + 6; x < gx + gw / 2 - 2; x += 8) { ctx.beginPath(); ctx.moveTo(x, gTop + gw * 0.3); ctx.lineTo(x, gTop + gw * 0.3 + ph2 * 0.8); ctx.stroke(); }
+        for (let y = gTop + gw * 0.3 + 6; y < gTop + gw * 0.3 + ph2 * 0.8; y += 9) { ctx.beginPath(); ctx.moveTo(gx - gw / 2 + 2, y); ctx.lineTo(gx + gw / 2 - 2, y); ctx.stroke(); }
+      }
+      ctx.font = `600 ${fs}px ${DISPLAY}`; ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("LEAK CHECK", gx, gy + 6);
+
+      // the document on the device, left
+      const dx = w * 0.05, dy = h * 0.22, dw = w * 0.3, dh = h * 0.56;
+      ctx.fillStyle = C.stone; ctx.fillRect(dx + 4, dy + 4, dw, dh);
+      ctx.fillStyle = C.bg; ctx.fillRect(dx, dy, dw, dh); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4; ctx.strokeRect(dx, dy, dw, dh);
+      ctx.fillStyle = C.ink; ctx.font = `600 ${fs}px ${DISPLAY}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("DOMUS · YOUR DEVICE", dx + dw / 2, gy + 6);
+      const scan = ph < 1600 ? ph / 1600 : 1;
+      const scrubbed = ph > 1700 && ph < 6200;
+      const lh = dh / (s.rows.length + 1.2);
+      s.rows.forEach((row, r) => {
+        const ry = dy + lh * (r + 0.9);
+        row.forEach((k) => {
+          const x0 = dx + 10 + k.x * (dw - 20), ww = k.w * (dw - 20);
+          if (k.pii) {
+            const seen = scan * dh > ry - dy;
+            if (scrubbed) {
+              ctx.font = `600 ${clamp(lh * 0.42, 7, 10)}px ${MONO}`;
+              const tw = ctx.measureText(k.tag).width + 6;
+              ctx.fillStyle = C.ink; ctx.fillRect(x0, ry - lh * 0.34, tw, lh * 0.62);
+              ctx.fillStyle = C.bg; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+              ctx.fillText(k.tag, x0 + 3, ry - lh * 0.03);
+            } else {
+              ctx.fillStyle = seen ? C.ochre : C.stone; ctx.fillRect(x0, ry - lh * 0.22, ww, lh * 0.4);
+              ctx.strokeStyle = C.ink; ctx.lineWidth = 0.8; ctx.strokeRect(x0, ry - lh * 0.22, ww, lh * 0.4);
+            }
+          } else {
+            ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x0, ry); ctx.lineTo(x0 + ww, ry); ctx.stroke();
+          }
+        });
+      });
+      if (ph < 1600) {
+        const sy = dy + scan * dh;
+        ctx.strokeStyle = C.terra; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx - 6, sy); ctx.lineTo(dx + dw + 6, sy); ctx.stroke();
+      }
+
+      // the scroll: placeholders out, answer back
+      const ease = (u) => u * u * (3 - 2 * u);
+      const out = clamp((ph - 2200) / 1300, 0, 1), back = clamp((ph - 4300) / 1300, 0, 1);
+      if (ph > 2200 && ph < 5600) {
+        const u = back > 0 ? 1 - ease(back) : ease(out);
+        const x = lerp(dx + dw * 0.7, ccx, u), y = lerp(dy + dh * 0.5, ccy - h * 0.06, u) - Math.sin(u * Math.PI) * h * 0.12;
+        const sw = Math.max(54, w * 0.1), sh = sw * 0.42;
+        ctx.fillStyle = back > 0 ? C.pink : C.bg; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
+        ctx.fillRect(x - sw / 2, y - sh / 2, sw, sh); ctx.strokeRect(x - sw / 2, y - sh / 2, sw, sh);
+        for (const e of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + e * sw / 2, y, 4, sh / 2 + 2, 0, 0, TAU); ctx.fillStyle = C.ochre; ctx.fill(); ctx.stroke(); }
+        ctx.font = `600 ${clamp(sw / 7.5, 7, 10)}px ${MONO}`; ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(back > 0 ? "answer" : "[PERSON_1]…", x, y);
+      }
+
+      const bf = clamp(w / 58, 9, 12);
+      const label = ph < 1700 ? "1 · NANO FINDS NAMES" : ph < 2600 ? "2 · SCRUB TO PLACEHOLDERS" : ph < 4300 ? "3 · CLOUD SEES NO ONE" : ph < 6200 ? "4 · ANSWER RETURNS" : "5 · RESTORED ON DEVICE";
+      box(ctx, label, w * 0.78, h * 0.035, { fs: bf, bg: ph >= 6200 ? C.terra : C.bg, fg: ph >= 6200 ? C.bg : C.ink, align: "center" });
+    },
+  };
+
+  /* Opus IX — the rostra: the crowd asks, the most-asked question rises to the lens. */
+  const rostra = {
+    init(a) {
+      const Q = ["When do tokens unlock?", "Is there a mobile app?", "Roadmap for Q1?", "Open source soon?", "How do I join the beta?", "What are the fees?"];
+      const heads = [];
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 11 - r; i++) heads.push({ r, i, flash: 0, q: -1 });
+      Object.assign(a.s, { Q, heads, qs: [], next: 0, phase: "listen", pt: 0, fly: [] });
+    },
+    draw(a, t) {
+      const { ctx, w, h, s } = a;
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      skyLines(ctx, w, 0, h * 0.3, t, 8);
+      const fs = clamp(w / 64, 8, 11), bf = clamp(w / 58, 9, 12);
+      const gy = h * 0.9;
+
+      // forum backdrop: a low arcade
+      const aw = w / 9;
+      for (let i = 0; i < 9; i++) arch(ctx, i * aw + aw * 0.18, h * 0.32, aw * 0.64, h * 0.26, { gap: 3, lw: 0.8 });
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.strokeRect(0, h * 0.26, w, h * 0.04); hatch(ctx, 0, h * 0.26, w, h * 0.04, 4, 0, 0.6);
+
+      // the rostrum, with bronze ship-beaks on its face
+      const rx = w * 0.06, rw = w * 0.36, ry = h * 0.52, rh = h * 0.16;
+      ctx.fillStyle = C.stone; ctx.fillRect(rx, ry, rw, rh); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4; ctx.strokeRect(rx, ry, rw, rh);
+      hatch(ctx, rx + rw * 0.75, ry, rw * 0.25, rh, 3, 1.2, 0.6);
+      for (const u of [0.22, 0.5, 0.78]) {
+        const bx = rx + rw * u, by = ry + rh * 0.55;
+        ctx.fillStyle = C.ochre; ctx.beginPath(); ctx.moveTo(bx - rh * 0.3, by - rh * 0.22); ctx.lineTo(bx + rh * 0.35, by); ctx.lineTo(bx - rh * 0.3, by + rh * 0.22); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      // the orator in a toga, arm raised while answering
+      const ox = rx + rw * 0.45, oy = ry;
+      const speaking = s.phase === "answer";
+      ctx.fillStyle = C.bg; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(ox - rh * 0.32, oy); ctx.lineTo(ox - rh * 0.1, oy - rh * 0.95); ctx.lineTo(ox + rh * 0.12, oy - rh * 0.95); ctx.lineTo(ox + rh * 0.3, oy); ctx.closePath(); ctx.fill(); ctx.stroke();
+      inPath(ctx, () => { ctx.moveTo(ox - rh * 0.32, oy); ctx.lineTo(ox - rh * 0.1, oy - rh * 0.95); ctx.lineTo(ox + rh * 0.12, oy - rh * 0.95); ctx.lineTo(ox + rh * 0.3, oy); ctx.closePath(); },
+        () => { ctx.lineWidth = 0.7; lines(ctx, ox - rh * 0.4, oy - rh, rh * 0.8, rh, 5, 2.1); });
+      ctx.beginPath(); ctx.arc(ox, oy - rh * 1.12, rh * 0.17, 0, TAU); ctx.fill(); ctx.stroke();
+      const lift = speaking ? Math.sin(t / 260) * 0.15 : 0;
+      ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox + rh * 0.08, oy - rh * 0.8);
+      ctx.lineTo(ox + rh * (speaking ? 0.55 : 0.3), oy - rh * (speaking ? 1.35 + lift : 0.5)); ctx.stroke();
+      // the lens: G2 glasses floating above
+      ctx.lineWidth = 1.2; ctx.strokeStyle = C.terra;
+      for (const e of [-1, 1]) { ctx.beginPath(); ctx.ellipse(ox + e * rh * 0.12, oy - rh * 1.14, rh * 0.09, rh * 0.06, 0, 0, TAU); ctx.stroke(); }
+
+      // the crowd
+      const crowdTop = h * 0.72;
+      s.heads.forEach((hd) => {
+        const x = w * 0.04 + (hd.i + hd.r * 0.5) * (w * 0.92 / 11), y = crowdTop + hd.r * h * 0.06;
+        const hr = Math.min(w, h) * 0.022;
+        hd.x = x; hd.y = y - hr;
+        ctx.fillStyle = hd.flash > t ? C.ochre : C.bg; ctx.strokeStyle = C.ink; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x, y + hr * 1.6, hr * 1.5, Math.PI, 0); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y - hr * 0.2, hr, 0, TAU); ctx.fill(); ctx.stroke();
+      });
+      ctx.fillStyle = C.bg; ctx.fillRect(0, gy, w, h - gy);
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+
+      // questions arrive: a "?" flies from a head to its card; duplicates merge into the same card
+      if (s.phase === "listen" && t > s.next) {
+        const hd = s.heads[(Math.random() * s.heads.length) | 0];
+        let qi = (Math.random() * s.Q.length) | 0;
+        if (s.qs.length && Math.random() < 0.55) qi = s.qs[(Math.random() * Math.min(2, s.qs.length)) | 0].qi;
+        s.fly.push({ x: hd.x, y: hd.y, qi, t0: t, hd });
+        s.next = t + rand(320, 620);
+        if (!s.pt) s.pt = t;
+        if (t - s.pt > 4200 && s.qs.length >= 3) { s.phase = "answer"; s.pt = t; }
+      }
+      const qx = w * 0.5, qy = h * 0.36, qw = w * 0.46, qh = Math.max(20, h * 0.075);
+      s.fly = s.fly.filter((f) => {
+        const u = clamp((t - f.t0) / 700, 0, 1);
+        if (u >= 1) {
+          let q = s.qs.find((z) => z.qi === f.qi);
+          if (!q) { q = { qi: f.qi, n: 0, askers: [] }; s.qs.push(q); }
+          q.n++; q.askers.push(f.hd); f.hd.flash = t + 500;
+          s.qs.sort((p, r) => r.n - p.n); if (s.qs.length > 4) s.qs.length = 4;
+          return false;
+        }
+        const x = lerp(f.x, qx, u), y = lerp(f.y, qy + qh, u) - Math.sin(u * Math.PI) * h * 0.08;
+        ctx.font = `700 ${bf}px ${DISPLAY}`; ctx.fillStyle = C.terra; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", x, y);
+        return true;
+      });
+
+      // ranked cards
+      s.qs.forEach((q, k) => {
+        const y = qy - h * 0.2 + k * (qh + 6);
+        const top = k === 0;
+        const fill = top ? (s.phase === "answer" ? C.terra : C.pink) : C.bg;
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
+        ctx.fillStyle = C.ink; ctx.fillRect(qx + 3, y + 3, qw, qh);
+        ctx.fillStyle = fill; ctx.fillRect(qx, y, qw, qh); ctx.strokeRect(qx, y, qw, qh);
+        ctx.font = `600 ${fs}px ${MONO}`; ctx.fillStyle = top && s.phase === "answer" ? C.bg : C.ink; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(s.Q[q.qi], qx + 8, y + qh / 2);
+        ctx.textAlign = "right"; ctx.fillText(`${"●".repeat(Math.min(q.n, 5))} ${q.n}`, qx + qw - 8, y + qh / 2);
+      });
+      if (s.phase === "answer") {
+        const top = s.qs[0];
+        if (t - s.pt < 2600) {
+          box(ctx, "NOW ANSWERING", w * 0.8, h * 0.035, { fs: bf, bg: C.terra, fg: C.bg, align: "center" });
+        } else if (t - s.pt < 3800) {
+          if (top && !top.done) { top.done = true; top.askers.forEach((hd) => { hd.flash = t + 1100; }); }
+          box(ctx, `REPLIED TO ${top ? top.askers.length : 0} ASKERS`, w * 0.8, h * 0.035, { fs: bf, align: "center" });
+        } else { s.qs.shift(); s.phase = "listen"; s.pt = t; }
+      } else box(ctx, `${s.qs.reduce((m, q) => m + q.n, 0)} QUESTIONS · RANKED`, w * 0.8, h * 0.035, { fs: bf, align: "center" });
+    },
+  };
+
+  const FIGS = { colonnade, libra, colosseum, aqueduct, pharos, porta, mosaic, loom, vault, rostra, cane, column: columnFig, arch: archFig };
 
   const arts = [...document.querySelectorAll("canvas.art")].map((c) => {
     const a = { c, ctx: c.getContext("2d"), fig: FIGS[c.dataset.art], s: {}, w: 0, h: 0, vis: false };
